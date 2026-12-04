@@ -72,7 +72,6 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./taskflow/dist
-          if-no-files-found: error
 
       - name: Deploy to GitHub Pages
         id: deployment
