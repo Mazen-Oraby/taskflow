@@ -33,7 +33,14 @@ jobs:
         run: npm run build
   deploy:
     runs-on: ubuntu-latest
+   
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    
     needs: test
+   
     defaults:
       run:
         working-directory: ./taskflow
