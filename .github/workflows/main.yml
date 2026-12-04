@@ -2,6 +2,11 @@ name: test-workflow
 
 on: [push, workflow_dispatch]
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -31,16 +36,14 @@ jobs:
 
       - name: Build
         run: npm run build
+
   deploy:
     runs-on: ubuntu-latest
-   
-    permissions:
-      pages: write
-      id-token: write
-      contents: read
-    
     needs: test
-   
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
     defaults:
       run:
         working-directory: ./taskflow
@@ -62,15 +65,15 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Configure github pages
-        uses: actions/configure-pages@v3
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
 
-      - name: Upload build artifacts
+      - name: Upload build artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./taskflow/dist
+          if-no-files-found: error
 
       - name: Deploy to GitHub Pages
+        id: deployment
         uses: actions/deploy-pages@v4
-
-# sdf
