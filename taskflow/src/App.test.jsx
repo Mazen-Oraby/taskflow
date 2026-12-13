@@ -14,6 +14,16 @@ afterEach(() => {
 });
 
 describe("TaskFlow", () => {
+  it("shows the TaskFlow brand and task views in a left sidebar", () => {
+    render(<App />);
+
+    expect(
+      document.querySelector(".sidebar .brand").textContent,
+    ).toBe("✓TaskFlow");
+    expect(document.querySelector(".sidebar")).not.toBeNull();
+    expect(screen.getByRole("navigation", { name: "Task views" })).toBeTruthy();
+  });
+
   /*
    * Verifies the dashboard's initial state:
    * 1. The heading and all four example tasks are rendered.
@@ -38,7 +48,7 @@ describe("TaskFlow", () => {
 
   /*
    * Verifies status filtering and text search work together:
-   * 1. The Active Tasks view excludes completed tasks.
+   * 1. The Active filter excludes completed tasks.
    * 2. Entering text that matches an active task title/description keeps it.
    * 3. Entering unmatched text replaces the task list with the empty state.
    * This also checks that search is applied within the selected filter.
@@ -46,7 +56,7 @@ describe("TaskFlow", () => {
   it("filters tasks by status and search text", () => {
     render(<App />);
 
-    fireEvent.click(screen.getByRole("button", { name: "Active Tasks" }));
+    fireEvent.click(screen.getByRole("button", { name: "Active" }));
     expect(
       screen.getByRole("heading", { name: "Learn React Hooks" }),
     ).toBeTruthy();
@@ -159,7 +169,7 @@ describe("TaskFlow", () => {
 
     unmount();
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "Completed Tasks" }));
+    fireEvent.click(screen.getByRole("button", { name: "Completed" }));
     expect(
       screen.getByRole("heading", { name: "Present project demo" }),
     ).toBeTruthy();

@@ -296,7 +296,6 @@ function App() {
           </span>
           <span>TaskFlow</span>
         </a>
-
         <nav className="navigation" aria-label="Task views">
           {navigation.map((item) => (
             <button

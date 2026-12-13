@@ -1,7 +1,5 @@
 name: test-build-upload-workflow
-
 on: [push, workflow_dispatch]
-
 permissions:
   contents: read
   pages: write
@@ -16,10 +14,10 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
           node-version: "24"
           cache: npm
@@ -31,8 +29,14 @@ jobs:
       - name: Run tests
         run: npm test
 
+      - name: notify when tests complete
+        run: echo "Tests completed successfully!"
+
       - name: Run lint
         run: npm run lint
+
+      - name: notify when lint complete
+        run: echo "Lint completed successfully!"
 
   build:
     runs-on: ubuntu-latest
@@ -43,10 +47,10 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
           node-version: "24"
           cache: npm
@@ -57,9 +61,10 @@ jobs:
 
       - name: Build
         run: npm run build
+        
       # Upload the build files
       - name: Upload build artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: build-files
           path: taskflow/dist
@@ -75,7 +80,7 @@ jobs:
     steps:
       # Download the build files from the build job
       - name: Download build artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: build-files
           path: ./taskflow/dist
