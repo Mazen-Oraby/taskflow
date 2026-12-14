@@ -37,12 +37,6 @@ const initialTasks = [
   },
 ];
 
-const navigation = [
-  { label: "All Tasks", icon: "▦", filter: "all" },
-  { label: "Active Tasks", icon: "◷", filter: "active" },
-  { label: "Completed Tasks", icon: "✓", filter: "completed" },
-];
-
 const filters = [
   { label: "All", value: "all" },
   { label: "Active", value: "active" },
@@ -281,7 +275,7 @@ function App() {
 
   return (
     <div className="app-shell">
-      <aside className="sidebar">
+      <header className="app-topbar">
         <a
           className="brand"
           href="#"
@@ -296,23 +290,7 @@ function App() {
           </span>
           <span>TaskFlow</span>
         </a>
-        <nav className="navigation" aria-label="Task views">
-          {navigation.map((item) => (
-            <button
-              className={`navigation-item${activeFilter === item.filter ? " is-active" : ""}`}
-              key={item.filter}
-              type="button"
-              aria-current={activeFilter === item.filter ? "page" : undefined}
-              onClick={() => selectFilter(item.filter)}
-            >
-              <span className="navigation-icon" aria-hidden="true">
-                {item.icon}
-              </span>
-              <span>{item.label}</span>
-            </button>
-          ))}
-        </nav>
-      </aside>
+      </header>
 
       <main className="main-content">
         <header className="page-header">

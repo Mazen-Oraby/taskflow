@@ -14,14 +14,14 @@ afterEach(() => {
 });
 
 describe("TaskFlow", () => {
-  it("shows the TaskFlow brand and task views in a left sidebar", () => {
+  it("shows the TaskFlow brand in the top header without a sidebar", () => {
     render(<App />);
 
     expect(
-      document.querySelector(".sidebar .brand").textContent,
+      document.querySelector(".app-topbar .brand").textContent,
     ).toBe("✓TaskFlow");
-    expect(document.querySelector(".sidebar")).not.toBeNull();
-    expect(screen.getByRole("navigation", { name: "Task views" })).toBeTruthy();
+    expect(document.querySelector(".sidebar")).toBeNull();
+    expect(screen.queryByRole("navigation", { name: "Task views" })).toBeNull();
   });
 
   /*

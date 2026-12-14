@@ -4,38 +4,33 @@
 
 .app-shell {
   --page: #0f172a;
-  --sidebar: #1e293b;
   --surface: #1e293b;
   --surface-raised: #202d41;
   --border: #29364b;
   --text: #f1f5f9;
   --muted: #9aa9bd;
   --accent: #818cf8;
-  display: flex;
+  display: block;
   min-height: 100vh;
   color: var(--text);
   background: var(--page);
 }
 
-.sidebar {
-  position: sticky;
-  top: 0;
+.app-topbar {
   display: flex;
-  flex: 0 0 216px;
-  flex-direction: column;
-  min-height: 100vh;
-  padding: 18px 12px;
-  background: var(--sidebar);
-  border-right: 1px solid var(--border);
+  min-height: 62px;
+  align-items: center;
+  padding: 0 max(28px, calc((100% - 1144px) / 2));
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 2px 6px 24px;
   color: var(--text);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   text-decoration: none;
 }
@@ -51,49 +46,8 @@
   font-size: 15px;
 }
 
-.navigation {
-  display: grid;
-  gap: 5px;
-}
-
-.navigation-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 34px;
-  padding: 0 10px;
-  border: 0;
-  border-radius: 6px;
-  color: #b6c3d5;
-  background: transparent;
-  font: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  text-align: left;
-  cursor: pointer;
-}
-
-.navigation-item.is-active {
-  color: #fff;
-  background: #3730a3;
-}
-
-.navigation-item:hover:not(.is-active) {
-  color: #fff;
-  background: #29364b;
-}
-
-.navigation-icon {
-  width: 14px;
-  color: #a5b4fc;
-  font-size: 14px;
-  text-align: center;
-}
-
 .main-content {
   width: min(100%, 1200px);
-  flex: 1;
-  min-width: 0;
   margin: 0 auto;
   padding: 30px 28px 48px;
 }
@@ -398,7 +352,6 @@
 }
 
 .add-task-button:focus-visible,
-.navigation-item:focus-visible,
 .filter-tab:focus-visible,
 .task-checkbox:focus-visible,
 .icon-button:focus-visible,
@@ -538,27 +491,8 @@
 }
 
 @media (max-width: 700px) {
-  .sidebar {
-    flex-basis: 108px;
-    padding: 15px 7px;
-  }
-
-  .brand {
-    gap: 7px;
-    padding: 2px 3px 24px;
-    font-size: 11px;
-  }
-
-  .navigation-item {
-    gap: 5px;
-    padding: 0 5px;
-    font-size: 8px;
-    white-space: nowrap;
-  }
-
-  .navigation-icon {
-    width: 12px;
-    font-size: 11px;
+  .app-topbar {
+    padding: 0 14px;
   }
 
   .main-content {
@@ -567,30 +501,6 @@
 }
 
 @media (max-width: 480px) {
-  .sidebar {
-    flex-basis: 58px;
-    align-items: center;
-    padding: 15px 6px;
-  }
-
-  .brand {
-    padding: 2px 0 24px;
-  }
-
-  .brand > span:last-child,
-  .navigation-item > span:last-child {
-    display: none;
-  }
-
-  .navigation {
-    width: 100%;
-  }
-
-  .navigation-item {
-    justify-content: center;
-    padding: 0;
-  }
-
   .main-content {
     padding: 20px 12px 32px;
   }
